@@ -1,0 +1,84 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>System Diagnostic Report</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container">
+            <h1>System Diagnostic Report</h1>
+            <p style="text-align:center;color:#555;">Generated on: 2025-11-25 11:15:28</p>
+
+            <div class="grid">
+                <div class="card"><h2>Operating System</h2><div class="data-row"><span class="label">System</span><span class="value">Windows</span></div><div class="data-row"><span class="label">Node Name</span><span class="value">DESKTOP-J2UUO2L</span></div><div class="data-row"><span class="label">Release</span><span class="value">10</span></div><div class="data-row"><span class="label">Version</span><span class="value">10.0.19045</span></div><div class="data-row"><span class="label">Machine</span><span class="value">AMD64</span></div><div class="data-row"><span class="label">Processor</span><span class="value">Intel64 Family 6 Model 61 Stepping 4, GenuineIntel</span></div></div>
+                <div class="card"><h2>Processor (CPU)</h2><div class="data-row"><span class="label">Physical Cores</span><span class="value">2</span></div><div class="data-row"><span class="label">Total Cores</span><span class="value">4</span></div><div class="data-row"><span class="label">Max Frequency</span><span class="value">2295.00Mhz</span></div><div class="data-row"><span class="label">Current Frequency</span><span class="value">2265.00Mhz</span></div><div class="data-row"><span class="label">CPU Usage</span><span class="value">31.3%</span></div></div>
+                <div class="card"><h2>Memory (RAM)</h2><div class="data-row"><span class="label">Total</span><span class="value">7.89GB</span></div><div class="data-row"><span class="label">Available</span><span class="value">1.72GB</span></div><div class="data-row"><span class="label">Used</span><span class="value">6.17GB</span></div><div class="data-row"><span class="label">Percentage</span><span class="value">78.2%</span></div></div>
+                <div class="card"><h2>Network</h2><div class="data-row"><span class="label">Hostname</span><span class="value">DESKTOP-J2UUO2L</span></div><div class="data-row"><span class="label">IP Address</span><span class="value">192.168.56.1</span></div></div>
+            </div>
+
+            <div class="card" style="margin-top:20px;">
+                <h2>Storage Information</h2>
+                <h3>C:\ (C:\)</h3><div class="data-row"><span class="label">File System</span><span class="value">NTFS</span></div><div class="data-row"><span class="label">Total Size</span><span class="value">237.84GB</span></div><div class="data-row"><span class="label">Used</span><span class="value">224.01GB</span></div><div class="data-row"><span class="label">Free</span><span class="value">13.83GB</span></div><div class="data-row"><span class="label">Percentage</span><span class="value">94.2%</span></div><hr style='border: 0; border-top: 1px dashed #ccc; margin: 15px 0;'>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" onclick="downloadReport()">Download JSON</button>
+                <button class="btn" onclick="window.print()">Save as PDF</button>
+            </div>
+        </div>
+
+        <script>
+            function downloadReport() {
+                const data = {
+    "generated_at": "2025-11-25 11:15:28",
+    "system": {
+        "System": "Windows",
+        "Node Name": "DESKTOP-J2UUO2L",
+        "Release": "10",
+        "Version": "10.0.19045",
+        "Machine": "AMD64",
+        "Processor": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel"
+    },
+    "cpu": {
+        "Physical Cores": 2,
+        "Total Cores": 4,
+        "Max Frequency": "2295.00Mhz",
+        "Current Frequency": "2265.00Mhz",
+        "CPU Usage": "31.3%"
+    },
+    "memory": {
+        "Total": "7.89GB",
+        "Available": "1.72GB",
+        "Used": "6.17GB",
+        "Percentage": "78.2%"
+    },
+    "disk": [
+        {
+            "Device": "C:\\",
+            "Mountpoint": "C:\\",
+            "File System": "NTFS",
+            "Total Size": "237.84GB",
+            "Used": "224.01GB",
+            "Free": "13.83GB",
+            "Percentage": "94.2%"
+        }
+    ],
+    "network": {
+        "Hostname": "DESKTOP-J2UUO2L",
+        "IP Address": "192.168.56.1"
+    }
+};
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 4));
+                const downloader = document.createElement('a');
+                downloader.setAttribute("href", dataStr);
+                downloader.setAttribute("download", "system_report.json");
+                document.body.appendChild(downloader);
+                downloader.click();
+                downloader.remove();
+            }
+        </script>
+    </body>
+    </html>
+    
